@@ -50,6 +50,15 @@ describe('Library (IndexedDB)', () => {
 });
 
 describe('settings', () => {
+  it('opens PDFs as text on a phone until a choice is saved', () => {
+    const store = new Map<string, string>();
+    const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } as Storage;
+    expect(loadSettings(storage, true).pdfMode).toBe('text');
+    expect(loadSettings(storage, false).pdfMode).toBe('page');
+    saveSettings({ ...DEFAULTS, pdfMode: 'page' }, storage);
+    expect(loadSettings(storage, true).pdfMode).toBe('page');
+  });
+
   it('clamps and round-trips through storage', () => {
     const store = new Map<string, string>();
     const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } as Storage;
