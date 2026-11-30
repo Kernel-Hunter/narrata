@@ -3,6 +3,12 @@
 import { h } from './dom';
 import { icons } from './icons';
 
+/** How far a menu must scroll so an item sits roughly in the middle, 0 when it is already in view. */
+export function revealOffset(menu: { top: number; bottom: number; height: number }, item: { top: number; bottom: number; height: number }): number {
+  if (item.top >= menu.top && item.bottom <= menu.bottom) return 0;
+  return item.top - menu.top - (menu.height - item.height) / 2;
+}
+
 export class Popover {
   readonly el: HTMLElement;
   private anchor: HTMLElement | null = null;
@@ -33,8 +39,10 @@ export class Popover {
     this.render();
     this.el.showPopover();
     this.position();
-    const first = this.el.querySelector<HTMLElement>('[aria-checked="true"], [aria-pressed="true"], button, input');
+    // The selected item comes first, not just the first control in the menu.
+    const first = this.el.querySelector<HTMLElement>('[aria-checked="true"], [aria-pressed="true"]') ?? this.el.querySelector<HTMLElement>('button, input');
     first?.focus({ preventScroll: true });
+    if (first) this.el.scrollTop += revealOffset(this.el.getBoundingClientRect(), first.getBoundingClientRect());
   }
 
   render(): void {

@@ -58,16 +58,18 @@ Then open http://localhost:5330. See [Development](#development) for the other c
 
 ## How it compares
 
-Speechify's column comes from its [pricing page](https://speechify.com/pricing/), checked on 30 October 2026.
+Speechify's column comes from its [pricing page](https://speechify.com/pricing/), checked on 30 October 2026. NaturalReader's column comes from its [help center](https://help.naturalreaders.com/en/articles/8854700-plans-pricing-personal-version), checked on 30 November 2026; its prices differ between its own pages, so check them before you decide.
 
-| | Narrata | Speechify |
-| --- | --- | --- |
-| Price | Free | Free plan; Premium $139 a year or $29 a month |
-| Voices | 28 natural and 3 fast, English only | Free: 10 "robotic sounding" voices. Premium: 1000+ natural voices, 60+ languages |
-| Speed | Up to 3x | Up to 1.5x free, 5x Premium |
-| Where it runs | Web app, Chrome extension (load unpacked for now) | iPhone, iPad, Android, Mac, Windows, web, Chrome and Edge extensions |
-| AI summaries and chat | No | Premium |
-| Source code | Open, MIT | Closed |
+| | Narrata | Speechify | NaturalReader |
+| --- | --- | --- | --- |
+| Price | Free | Free plan; Premium $139 a year or $29 a month | Free plan with daily limits on its better voices; paid plans |
+| Voices | 28 natural and 3 fast, English only | Free: 10 "robotic sounding" voices. Premium: 1000+ natural voices, 60+ languages | Free voices, with premium voices on paid plans |
+| Speed | Up to 3x | Up to 1.5x free, 5x Premium | Not checked |
+| Works offline | Yes, after a one-time voice download | Not checked | Not checked |
+| Your text leaves the device | No | Not checked | Not checked |
+| Where it runs | Web app, Chrome extension (load unpacked for now) | iPhone, iPad, Android, Mac, Windows, web, Chrome and Edge extensions | Web, mobile apps, Chrome extension |
+| AI summaries and chat | No | Premium | Not checked |
+| Source code | Open, MIT | Closed | Closed |
 
 Speechify covers far more languages and devices. Narrata reads English only and runs on a computer, but it is free and your documents stay on that computer.
 
