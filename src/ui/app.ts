@@ -14,7 +14,7 @@ import { DEFAULT_VOICE, PIPER_VOICES, VOICES, accentLabel, fastVoiceFor, isPiper
 import { Library, type DocMeta } from '../store/library';
 import { loadPronunciations, savePronunciations, upsertPronunciation } from '../store/pronunciations';
 import { loadSettings, saveSettings, type Settings } from '../store/settings';
-import { h, isTypingTarget, prefersReducedMotion } from './dom';
+import { h, isTypingTarget, prefersReducedMotion, spaceTogglesPlay } from './dom';
 import { icons, logo } from './icons';
 import { Popover, sheet, toast } from './overlay';
 import { PlayerBar } from './player-bar';
@@ -401,7 +401,6 @@ export class App {
       { class: 'welcome' },
       hero,
       h('p', { class: 'hero-sub' }, 'PDFs, books, web pages and notes, read with the current word highlighted. Free, private, and it keeps working offline.'),
-      this.voiceCard,
       h(
         'div',
         { class: 'start-actions' },
@@ -410,6 +409,7 @@ export class App {
         h('button', { class: 'btn', html: `${icons.paste}<span>Paste text</span>`, onclick: () => this.pasteDialog() }),
       ),
       h('p', { class: 'drop-hint' }, 'You can also drop a PDF, EPUB, web page, Markdown or text file anywhere on this page.'),
+      this.voiceCard,
       ...list,
       h('p', { class: 'privacy-note', html: `${icons.lock}<span>Your files and the voice stay on this device. Narrata has no account, no server and no analytics.</span>` }),
     );
@@ -976,11 +976,10 @@ export class App {
         return;
       }
       if (mod || e.altKey) return;
-      const onButton = e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement;
       switch (e.key) {
         case ' ':
           // Space on another button activates that button; everywhere else it plays or pauses.
-          if (onButton && e.target !== this.bar.playBtn) return;
+          if (!spaceTogglesPlay(e.target, this.bar.playBtn)) return;
           e.preventDefault();
           void this.togglePlay();
           break;
