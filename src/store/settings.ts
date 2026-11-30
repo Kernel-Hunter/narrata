@@ -49,12 +49,22 @@ export function clampSettings(s: Partial<Settings>): Settings {
   };
 }
 
-export function loadSettings(storage: Storage | null = safeStorage()): Settings {
+/** A phone-width screen shows a PDF page too small to read, so reflowed text is the first choice there. */
+function isNarrowScreen(): boolean {
+  try {
+    return typeof matchMedia !== 'undefined' && matchMedia('(max-width: 640px)').matches;
+  } catch {
+    return false;
+  }
+}
+
+export function loadSettings(storage: Storage | null = safeStorage(), narrow: boolean = isNarrowScreen()): Settings {
+  const first: Partial<Settings> = narrow ? { pdfMode: 'text' } : {};
   try {
     const raw = storage?.getItem(KEY);
-    return clampSettings(raw ? (JSON.parse(raw) as Partial<Settings>) : {});
+    return clampSettings({ ...first, ...(raw ? (JSON.parse(raw) as Partial<Settings>) : {}) });
   } catch {
-    return { ...DEFAULTS };
+    return clampSettings(first);
   }
 }
 
