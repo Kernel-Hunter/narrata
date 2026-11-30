@@ -39,3 +39,14 @@ export function isTypingTarget(t: EventTarget | null): boolean {
   }
   return false;
 }
+
+/**
+ * Whether the Space key should play or pause. A button keeps Space for its own click (except the
+ * play button). A range slider ignores Space, so after scrubbing the position it should still play.
+ */
+export function spaceTogglesPlay(target: EventTarget | null, playBtn: EventTarget | null): boolean {
+  if (target === playBtn) return true;
+  if (target instanceof HTMLButtonElement) return false;
+  if (target instanceof HTMLInputElement) return target.type === 'range';
+  return true;
+}
