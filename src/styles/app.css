@@ -387,7 +387,7 @@ button { cursor: pointer; }
 
 /* ---------- reader ---------- */
 
-.stage { padding: 8px 20px 220px; }
+.stage { padding: 8px max(20px, env(safe-area-inset-right)) 220px max(20px, env(safe-area-inset-left)); }
 
 .reader {
   max-width: var(--measure);
@@ -876,7 +876,7 @@ kbd {
 @media (max-width: 600px) {
   .topbar { height: 54px; padding: 0 8px; }
   .bar-title { display: none; }
-  .stage { padding: 4px 18px 210px; }
+  .stage { padding: 4px max(18px, env(safe-area-inset-right)) 210px max(18px, env(safe-area-inset-left)); }
   .welcome { padding-top: 24px; }
   .voice-card { padding: 16px; }
   .player { width: calc(100vw - 16px); bottom: calc(8px + env(safe-area-inset-bottom)); padding: 8px 8px 8px; border-radius: 20px; }
@@ -891,6 +891,16 @@ kbd {
   .doc-delete { opacity: 1; }
   .pron-fields { grid-template-columns: 1fr; }
   .pron-word { flex-basis: 34%; white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* A phone held sideways is about 390px tall: shrink the player so it leaves room to read. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .player { bottom: calc(6px + env(safe-area-inset-bottom)); padding: 4px 12px 4px; border-radius: 16px; }
+  .seek-wrap { margin: -6px 4px 0; }
+  .play-btn { width: 40px; height: 40px; }
+  .player-meta { margin-top: 0; min-height: 14px; font-size: 11px; }
+  .stage { padding-bottom: 110px; }
+  .back-pill { bottom: calc(86px + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
