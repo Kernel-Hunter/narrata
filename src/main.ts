@@ -2,6 +2,7 @@ import './styles/app.css';
 import { onIsolationReady, registerServiceWorker, reloadForIsolation } from './pwa/register';
 import { reloadForUpdate, watchForUpdates } from './pwa/update';
 import { App } from './ui/app';
+import { startStarPrompt } from './ui/starPrompt';
 import { notice, toast } from './ui/overlay';
 
 const root = document.getElementById('app')!;
@@ -26,6 +27,15 @@ async function boot() {
       },
     }),
   );
+  // A one-time, polite request for a GitHub star after real use. State stays on this device.
+  try {
+    startStarPrompt(localStorage, {
+      listening: () => app.player.state === 'playing',
+      busy: () => app.player.state === 'loading' || app.player.state === 'buffering',
+    });
+  } catch {
+    // Storage blocked: no prompt.
+  }
   // Files opened with the installed app ("Open with Narrata").
   const lq = (window as unknown as { launchQueue?: { setConsumer(cb: (p: { files: FileSystemFileHandle[] }) => void): void } }).launchQueue;
   lq?.setConsumer(async (params) => {

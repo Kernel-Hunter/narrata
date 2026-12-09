@@ -19,6 +19,7 @@ import { icons, logo } from './icons';
 import { Popover, sheet, toast } from './overlay';
 import { PlayerBar } from './player-bar';
 import { ReaderView } from './reader-view';
+import { REPO_URL, STAR_TEXT, openRepo } from './starPrompt';
 import { SAMPLE_TEXT, SAMPLE_TITLE } from './sample';
 import type { DocView } from './views';
 
@@ -1253,6 +1254,7 @@ export class App {
         item(icons.pronounce, 'Pronunciations', this.pronunciations.length ? `${this.pronunciations.length} word${this.pronunciations.length === 1 ? '' : 's'}` : 'Teach Narrata how to say a word', () => this.pronunciationsDialog()),
         item(icons.download, 'Export audio', this.doc ? 'Save this document as an audio file' : 'Open a document first', () => void this.exportDialog(), !this.doc),
         item(icons.keyboard, 'Keyboard shortcuts', null, () => this.shortcutsDialog()),
+        item(icons.star, STAR_TEXT.menuItem, STAR_TEXT.menuHint, openRepo),
         item(icons.info, 'About and storage', null, () => this.aboutDialog()),
       ),
     ];
@@ -1418,7 +1420,7 @@ export class App {
         h('li', {}, `Library: ${this.recent.length} document${this.recent.length === 1 ? '' : 's'}.`),
         h('li', {}, `Cross-origin isolated: ${self.crossOriginIsolated ? 'yes (multi-threaded)' : 'no (single thread)'}.`),
       ),
-      h('p', { class: 'small', style: 'margin-top:14px' }, 'Free software under the MIT License. Built with Kokoro, Piper, misaki, ONNX Runtime Web, pdf.js, Readability, fflate, Signalsmith Stretch and mp4-muxer.'),
+      h('p', { class: 'small', style: 'margin-top:14px' }, 'Free software under the MIT License. Built with Kokoro, Piper, misaki, ONNX Runtime Web, pdf.js, Readability, fflate, Signalsmith Stretch and mp4-muxer. ', h('a', { class: 'about-star', href: REPO_URL, target: '_blank', rel: 'noopener noreferrer' }, STAR_TEXT.star)),
       h(
         'div',
         { class: 'sheet-actions' },

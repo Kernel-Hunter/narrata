@@ -1,0 +1,54 @@
+/* The one-time GitHub star card. It sits under the top bar so it never covers the player. */
+.star-prompt {
+  position: fixed;
+  right: 16px;
+  top: 72px;
+  z-index: 55;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  animation: star-in 0.24s var(--ease) both;
+}
+.star-prompt.leaving { animation: star-out 0.16s ease-in both; pointer-events: none; }
+.star-badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.star-badge svg { width: 20px; height: 20px; fill: currentColor; }
+.star-body { min-width: 0; }
+.star-title, .star-text { margin: 0; }
+.star-title { font-weight: 650; line-height: 1.3; }
+.star-text { margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.star-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; }
+.star-actions .btn { white-space: nowrap; min-height: 38px; padding: 0 14px; }
+.star-actions .btn-quiet { padding: 0 9px; }
+.star-link { margin-right: auto; text-decoration: none; }
+.star-count { padding-left: 8px; border-left: 1px solid color-mix(in srgb, var(--paper) 40%, transparent); font-variant-numeric: tabular-nums; }
+.star-count:empty { display: none; }
+.about-star { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.about-star:hover { color: var(--ink); }
+@keyframes star-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+@keyframes star-out { to { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .star-prompt, .star-prompt.leaving { animation: none; }
+}
+@media (max-width: 600px) {
+  .star-prompt { left: 8px; right: 8px; top: 62px; width: auto; }
+  .star-actions { flex-wrap: wrap; }
+  .star-link { flex: 1 0 100%; margin-right: 0; }
+  .star-actions .btn-quiet { flex: 1; }
+}
