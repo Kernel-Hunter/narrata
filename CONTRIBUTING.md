@@ -39,6 +39,10 @@ pnpm audit:licenses
 - If you change how the voice is generated or played, say how you checked it: which browser, which voice, graphics chip or processor.
 - Third-party code or data needs a compatible licence and an entry in `NOTICE`.
 
+## Translations
+
+Translations of the README are welcome, and so are corrections from native speakers; send them as a pull request. The English README is the source.
+
 ## Licence
 
 By contributing, you agree that your contribution is licensed under the MIT License, like the rest of the project.

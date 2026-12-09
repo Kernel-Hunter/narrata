@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [العربية](README.ar.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/narrata-banner-dark.png">
   <img alt="Narrata: a free, open-source read-aloud app. The voice runs in your browser and highlights each word as it reads." src="docs/readme/narrata-banner-light.png">
@@ -18,7 +20,7 @@
   <a href="#privacy">Privacy</a>
 </p>
 
-**Narrata** reads PDFs, EPUBs, web pages and your own text aloud and highlights each word as it is spoken. The voice runs on your computer, in the browser: nothing you read is uploaded, there is no account, and after a one-time download it works offline. It is a free, open-source (MIT) alternative to Speechify, with a web app and a Chrome extension that reads the page you are on.
+**Narrata** reads PDFs, EPUBs, web pages and your own text aloud and highlights each word as it is spoken. It reads English only: the voices are American and British English. The voice runs on your computer, in the browser: nothing you read is uploaded, there is no account, and after a one-time download it works offline. It is a free, open-source (MIT) alternative to Speechify, with a web app and a Chrome extension that reads the page you are on.
 
 ![Narrata reading a PDF aloud, with the spoken word highlighted on the page](docs/demo.gif)
 
@@ -268,7 +270,7 @@ tests/       unit tests, fixtures and
 
 ## Contributing
 
-Bug reports, fixes and small improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to send a change and [SECURITY.md](SECURITY.md) to report a security problem.
+Bug reports, fixes and small improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to send a change and [SECURITY.md](SECURITY.md) to report a security problem. Translations of this README are welcome, and so are corrections from native speakers; send them as a pull request. The English README is the source.
 
 ## Credits
 
