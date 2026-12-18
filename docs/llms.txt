@@ -1,0 +1,19 @@
+# Narrata
+
+> Narrata is a free, open source (MIT) read-aloud app. It reads PDFs, EPUBs, web pages and pasted text aloud and highlights each word as it is spoken. The voice (Kokoro) runs in your browser: nothing you read is uploaded, there is no account, and after a one-time model download it works offline. Web app plus a Chrome extension that reads the page you are on.
+
+Reads English only: the voices are American and British English. Works best with WebGPU; falls back to CPU.
+
+Open the app: https://kernel-hunter.github.io/narrata/
+
+## Links
+
+- [README](https://github.com/Kernel-Hunter/narrata/blob/main/README.md): get started, Chrome extension, voices and licences, privacy
+- [App](https://kernel-hunter.github.io/narrata/)
+- [Releases](https://github.com/Kernel-Hunter/narrata/releases): Chrome extension download
+- [Changelog](https://github.com/Kernel-Hunter/narrata/blob/main/CHANGELOG.md)
+- [Issues](https://github.com/Kernel-Hunter/narrata/issues)
+
+## Good fit for
+
+Someone looking for a free alternative to Speechify, or a private text-to-speech reader that runs locally.
